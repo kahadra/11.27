@@ -1,4 +1,4 @@
-"""Collect every number used in the 2026-11-27 deck into results.json.
+"""Collect every number used in the 2026-12-18 deck (repo 11.27; the 11.27 talk was postponed) into results.json.
 
 Two kinds of numbers:
   computed   - recomputed here from run records / metric tables (engine facts only)
@@ -118,6 +118,17 @@ DOC = {
     "capacity": dict(src="04 요소별 설계변화 §2 (용량 시뮬레이션)", personal=536, team=94, combos=768, solve_coop=0.94, solve_alone=0.0),
     "flow": dict(src="08 상호작용 지표 §3 B (v11b 24판)", via_question=3333, via_trade=1290),
     "missions": dict(src="04 요소별 설계변화 §7, 미션_개편_v10.md", ordinary=46, obstruction=4, share_obstruction="약 1/3", points=20),
+    # team technical report (3), 2026-12-08 version: OneDrive/graduate school/3rd/최신 인공지능/technicalreport (3).docx
+    "tr3": dict(src="팀 기술 보고서(3) 4.1–4.5, 표 4, 그림 8", solved_s1=[15, 16], solved_fault=[6, 8], acc_s1=[24, 91], acc_fault=[13, 61],
+                clues=5093, via_question=3333, via_trade=1760, proposals=1149, settled=694, countered=[168, 195], honored=[694, 694],
+                share=[46, 48], share_pts=[320, 330], pairs_s1=[99, 66, 44], hostile_t=[475, 1871], hostile_f=[11, 1783],
+                affinity=[8001, 5913, 205], combos_start=642.25, combos_end=56, solved_at_30=[7, 15],
+                gm_votes=[72, 69], gm_rounds=6, gm_injected=7, gm_succession=6),
+    # re-analysis of the v11 logs (no model calls), F:/multi_agent_AI_Game/논문_추가실험/
+    "logs": dict(src="논문_추가실험/disclosure/summary.md, race/summary_race.md, race/summary_signal.md, race/summary_variance.md",
+                 definite=0.949, definite_n=1313, pooled_fix_cycle=6.5, fix_to_first_solve=20, accuse_min_combos=4, accuse_median_combos=84,
+                 progress_claims=0.002, questions=3623, auc_asker=0.84, auc_answerer=0.60, after_wrong_pp=-0.9,
+                 rival_reason=[36, 152], rival_specific=0, persona_r2=[0.02, 0.07], job_r2=[0.24, 0.30]),
 }
 
 # ---------- 8. mixed motive: secured personal mission vs disclosure / accusation (v11b) ----------
@@ -126,8 +137,10 @@ from conflict_v11b import analyze as conflict_analyze  # noqa: E402
 CONFLICT = conflict_analyze()
 from ranking_s1 import analyze as ranking_analyze  # noqa: E402
 RANKING = ranking_analyze()
+from conditions_v12 import analyze as conditions_analyze  # noqa: E402
+COND = conditions_analyze()
 
-R = dict(conflict=CONFLICT, ranking_s1=RANKING, followthrough=FT, deception=DEC, votes=VOTE, sharing=SHARE, accept_by_affinity={f"{k[0]}|{k[1]}": v for k, v in F3.items()},
+R = dict(conditions=COND, conflict=CONFLICT, ranking_s1=RANKING, followthrough=FT, deception=DEC, votes=VOTE, sharing=SHARE, accept_by_affinity={f"{k[0]}|{k[1]}": v for k, v in F3.items()},
          metrics=dict(affinity=M["F_trust"], approaches=M["E_persuasion"], pairs=M["H_coalitions"], coord=M["I_coordination"],
                       settle=M["D_bargaining"]), axis={f"{k[0]}|{k[1]}": v for k, v in AX.items()}, probe=PROBE, documented=DOC)
 (HERE / "results.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")

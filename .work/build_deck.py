@@ -1,8 +1,8 @@
-"""Build the 2026-11-27 IRV_Lab seminar deck: between a shared goal and a personal goal (third talk on the team project).
+"""Build the 2026-12-18 IRV_Lab seminar deck (repo 11.27: the 11.27 talk was postponed and rebuilt).
 
-Series: 10.30 what an agent is (theory) -> 11.13 how we built it (practice) -> 11.27 the research question, answered.
-Core question (team technical report 1.1-1.2): when the shared goal and a personal goal conflict, do LLM agents
-withhold information, and where does cooperation stop? Method: engine-recorded behaviour, not the agents' words.
+Series: 10.30 what an agent is (theory) -> 11.13 how we built it (practice) -> 12.18 what we verify, and how.
+Flow (user, 2026-12-16): the team technical report -> what it left open and what the paper drops (GM, fault recovery)
+-> why additional experiments -> the hypothesis each one tests -> experiment design -> first results (B, S1 = failed first pooled version, S2 only).
 
 Reuses the 10.30 deck's CSS, navigation, notes and timer (as 11.13 did). Every number comes from results.json
 (analyze.py: recomputed from run records, or quoted from an earlier analysis document with its source).
@@ -20,7 +20,7 @@ root = HERE.parent
 old = (root.parent / "10.30/index.html").read_text(encoding="utf8")
 extra_css = (root.parent / "11.13/.work/build_deck.py").read_text(encoding="utf8")
 extra_css = extra_css.split('css += r"""', 1)[1].split('"""', 1)[0]
-DATE, LIMIT, PLANNED = "2026.11.27", 1200, 1140
+DATE, LIMIT, PLANNED = "2026.12.18", 1200, 1140
 R = json.loads((HERE / "results.json").read_text(encoding="utf8"))
 esc = html.escape
 
@@ -155,13 +155,13 @@ for s in slides:
 parts = []
 for i, s in enumerate(slides):
     if i == 0:
-        body = ('<div class="title-top"><span class="pill dark">MULTI-AGENT · PART 3 · MIXED MOTIVES</span><span>IRV_LAB SEMINAR · 20 MIN</span></div>'
-                '<div class="title-main"><div class="title-rule"></div><h1>공동 목표와<br>개인 목표 사이</h1>'
-                '<h2>LLM 멀티에이전트 머더 미스터리에서의 정보 공개와 협력</h2>'
-                '<p class="title-korean">10.30 무엇인가 · 11.13 어떻게 만들었나 · 11.27 두 목표가 부딪힐 때</p>'
-                '<p class="authors">수업 팀 프로젝트 (이재형 · 박천웅 · 황규한) · 팀 기술 보고서</p></div>'
+        body = ('<div class="title-top"><span class="pill dark">MULTI-AGENT · PART 3 · FROM REPORT TO PAPER</span><span>IRV_LAB SEMINAR · 20 MIN</span></div>'
+                '<div class="title-main"><div class="title-rule"></div><h1>관찰에서<br>검증으로</h1>'
+                '<h2>기술 보고서가 남긴 질문과 추가 실험 설계</h2>'
+                '<p class="title-korean">10.30 무엇인가 · 11.13 어떻게 만들었나 · 12.18 무엇을 검증하나</p>'
+                '<p class="authors">팀 기술 보고서 (이재형 · 박천웅 · 황규한) → 논문 준비 중</p></div>'
                 '<div class="title-meta"><div><small>PRESENTER</small><b>박천웅</b></div><div><small>AFFILIATION</small><b>IRV_Lab</b></div>'
-                '<div><small>DATE</small><b>2026. 11. 27.</b></div><div><small>TIME LIMIT</small><b>20 min</b></div></div>')
+                '<div><small>DATE</small><b>2026. 12. 18.</b></div><div><small>TIME LIMIT</small><b>20 min</b></div></div>')
     else:
         stamp = f'{s["start"]}–{s["end"]} · {s["duration"]}' if s["seconds"] else "질의응답용 · 본편 시간 미포함"
         body = (f'<header class="slide-header"><div><div class="eyebrow">{s["section"]}</div><h2 class="slide-title">{s["title"]}</h2></div>'
@@ -179,8 +179,8 @@ js = js.replace("| AI Agents Seminar", "| Multi-Agent Seminar").replace("toolUse
 assert f"const mainCount={MAIN}" in js and "multiAgentVerifyTimer" in js
 head = old[:old.index("<style>")]
 head = re.sub(r'<meta name="description" content="[^"]*">',
-              '<meta name="description" content="공동 목표와 개인 목표 사이 · IRV_Lab 2026.11.27 · 박천웅 · 20분 세미나">', head)
-head = re.sub(r"<title>.*?</title>", "<title>Mixed-Motive Agents · 2026.11.27 Seminar</title>", head)
+              '<meta name="description" content="관찰에서 검증으로 · IRV_Lab 2026.12.18 · 박천웅 · 20분 세미나">', head)
+head = re.sub(r"<title>.*?</title>", "<title>From Report to Paper · 2026.12.18 Seminar</title>", head)
 data = [{k: v for k, v in s.items() if k != "body"} for s in slides]
 result = (head + "<style>" + css + '</style></head><body class="deck"><main class="viewport"><div id="deck">' + "".join(parts)
           + "</div></main>" + controls + "<script>const slideData=" + json.dumps(data, ensure_ascii=False) + ";\n" + js + "</script></body></html>")
@@ -190,16 +190,17 @@ result = (head + "<style>" + css + '</style></head><body class="deck"><main clas
 
 chars = sum(len(s["notes"]) for s in slides[:MAIN])
 RATE = 5.1   # user's measured speaking rate (chars/s, 2026-11-01 rehearsal)
-script = ["# 공동 목표와 개인 목표 사이 — 세미나 발표 대본", "", f"박천웅 · IRV_Lab · {DATE}", "",
+script = ["# 관찰에서 검증으로 — 세미나 발표 대본", "", f"박천웅 · IRV_Lab · {DATE}", "",
           f"본편 **{MAIN}장 · 계획 {clock(PLANNED)}**, 전환 여유 **{clock(LIMIT - PLANNED)}**, 발표 제한 **{clock(LIMIT)}**. 부록 {len(slides) - MAIN}장은 본편에 포함하지 않습니다.",
           f"본편 대본 {chars:,}자 · 발표자 리허설 속도(초당 {RATE}자) 기준 약 {chars / RATE / 60:.1f}분. 실제 시간은 리허설로 확인해야 합니다.", "",
-          "## 핵심 질문", "", "> **공동 목표와 개인 목표가 부딪힐 때, 에이전트는 정보를 숨기는가? 협력은 어디서 멈추는가?**", "",
-          "- 시리즈: 10.30 에이전트란 무엇인가(이론) → 11.13 어떻게 만들었나(구현) → 11.27 팀 보고서의 연구 질문에 최종 실험(v11b 24판)으로 답함.",
-          "- 답: 개인 점수를 확보해도 정보를 숨기지 않음. 대신 '손해 없는 추리 도전'으로 판에서 빠짐. 검증은 에이전트의 말이 아니라 엔진에 남은 행동으로 함.", "",
+          "## 핵심", "", "> **보고서는 무엇이 일어났는지를, 논문은 왜 일어났는지를 — 요소 하나씩 바꿔서.**", "",
+          "- 시리즈: 10.30 에이전트란 무엇인가(이론) → 11.13 어떻게 만들었나(구현) → 12.18 기술 보고서가 남긴 질문과 추가 실험 설계(검증).",
+          "- 개인 목표 = 개인 미션(서브 미션) + 공동 미션(선착순 메인 미션). 논문에서 GM과 장애 복구는 뺌(이유는 8장).",
+          "- 결과는 B(기준선 재실행, 보고서와 대조) · S1(합산 첫 버전, 5판 뒤 폐기) · S2(고친 점수 합산)만 보여 줌. W 이후는 진행 중.", "",
           "## 시간 운영", "",
           "- 표지에서 `T`를 눌러 20분 타이머를 시작합니다. `T`는 일시정지/재개, `↺`는 초기화입니다.",
-          "- 체크포인트: @@E7@@ 서론 종료 / @@E11@@ 설계와 검증법 종료 / @@E16@@ 결과 종료 / @@E19@@ 결론 종료.",
-          "- 1분 이상 늦으면 9장(왜 멀티에이전트인가)과 11장(조작 점검)은 마지막 줄만 말하고 넘어갑니다. 14–15장(RQ3)은 줄이지 않습니다.", "",
+          "- 체크포인트: @@E8@@ 보고서 종료 / @@E11@@ 질문 좁히기 종료 / @@E16@@ 실험 설계 종료 / @@E19@@ 끝.",
+          "- 1분 이상 늦으면 5장(시스템 설계)과 10장(방향 선택)은 마지막 줄만 말하고 넘어갑니다. 13장(조건과 가설)과 15장(설계 사례)은 줄이지 않습니다.", "",
           "## 본편 시간표", "", "| 장 | 주제 | 구간 | 배정 |", "|---|---|---|---|"]
 for i, s in enumerate(slides[:MAIN]):
     script.append(f'| {i + 1:02} | {s["title"]} | {s["start"]}–{s["end"]} | {s["duration"]} |')
