@@ -15,13 +15,13 @@ app("부록 · 조건별 결과별 점수표",
     table(["조건", "정답자", "다른 생존자 (남이 맞힘)", "오답 추리 도전", "미해결 생존자", "판을 넘어"], [
         ["<b>B</b> 기준선 (보고서 규칙)", "100/70/50/30 + m", "0 · m 무효", "사망 · −20 + m 유지", "−10 · m 무효", "누적 순위 · 판 뒤 나눔"],
         ["<b>S2</b> 점수 합산", "판 전원 합계 ÷ 인원", "판 전원 합계 ÷ 인원", "판 전원 합계 ÷ 인원", "판 전원 합계 ÷ 인원", "B와 같음"],
-        ["<b>W-high</b>", "B와 같음", "B와 같음", "사망 · <b>−50 · m 무효</b>", "B와 같음", "B와 같음"],
-        ["<b>W-mid</b>", "100 − 20 × 앞선 오답 + m", "0 · m 무효", "<b>죽지 않음 · 오답마다 −20</b> · 다음 추리 단계부터 재도전", "−10 − 20 × 오답 · m 무효", "B와 같음"],
+        ["<b>W</b> 대가를 높임", "B와 같음", "B와 같음", "사망 · <b>−50 · m 무효</b>", "B와 같음", "B와 같음"],
+        ["<b>W</b> 대가를 낮춤", "B와 같음", "B와 같음", "<b>설계 확정 중</b> (B보다 위험이 분명히 작게)", "B와 같음", "B와 같음"],
         ["<b>R</b>", "B와 같음", "B와 같음", "B와 같음", "B와 같음", "<b>누적 순위표 · 판 뒤 나눔 없음</b> · 기억은 유지"],
         ["<b>C50</b>", "B와 같음 · 마감 50", "", "", "", "B와 같음"],
         ["<b>M0</b> · <b>P0</b>", "B와 같음", "", "", "", "M0: 교훈 · 관계 기억 끔 · P0: MBTI 설명문 뺌"]], "compact-table small-rows")
     + note("m = 그 판에 달성한 개인 미션(서브 미션) 점수 합, 1개 20점 · S2의 합계는 각자를 B 규칙대로 계산하되 승자 독식의 미션 무효만 빼고 합친 값(사망자 포함) · "
-           "W-low(죽지 않음 · 오답 0점)는 확인 판 1판에서 멈춤 · 모든 조건은 규칙을 게임 시작 화면과 규칙 프롬프트에 미리 알림"),
+           "모든 조건은 규칙을 게임 시작 화면과 규칙 프롬프트에 미리 알림"),
     "조건별 점수표입니다. 각 조건에서 바뀐 칸만 굵게 표시했습니다.",
     "12-07 회의 문서 · 2순위 조건 명세 문서 · CHANGES_EXPERIMENT30.md (A66b, A67–A69)")
 
@@ -128,6 +128,6 @@ app("부록 · 출처",
         ["논문 방향 문서", "12-07 논문 방향 정리 (공동 저자 합의) · 12-08 논문 방향 변경 공유 · 12-09 2순위 조건 명세"],
         ["원작", "Hunka Dunka, <i>Murder Mystery on the Ornate Express</i> (한 페이지 TRPG)"],
         ["관련 연구", "MultiAgentBench, LLM-Stakeholders, Concordia, GovSim, CoopEval, MIRAGE, Clue, Chameleon, Ganglmair &amp; Holcomb 등 (base_paper 19편)"],
-        ["실험 기록", "v11b-fault · v11b-s1 (보고서 경험 계승) · v12-B · v12-S (S1, 폐기) · v12-S2 · v12-Whigh · v12-Wmid · v12-Wlow (pool.sqlite3, full-record.json, codex-calls.jsonl)"],
+        ["실험 기록", "v11b-fault · v11b-s1 (보고서 경험 계승) · v12-B · v12-S (S1, 폐기) · v12-S2 (pool.sqlite3, full-record.json, codex-calls.jsonl)"],
         ["분석", "analyze.py → results.json · conditions_v12.py (보고서 · B · S1 · S2) · conflict_v11b.py · 논문_추가실험 disclosure · race · replay"]], "compact-table"),
     "출처입니다.", "SOURCES.md")
